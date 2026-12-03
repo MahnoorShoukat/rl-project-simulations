@@ -1,0 +1,48 @@
+# --- Python environment (≈720 MB; recreate with: pip install -r simulation/requirements.txt)
+.venv/
+venv/
+env/
+
+# --- Python caches
+__pycache__/
+*.py[cod]
+
+# --- Node packages for the report builder (recreate with: cd report && npm install)
+node_modules/
+
+# --- Jupyter
+.ipynb_checkpoints/
+
+# --- Files written automatically by the simulation libraries (machine-specific logs/config)
+_vizdoom.ini
+MUJOCO_LOG.TXT
+*.log
+
+# --- Course deliverables (not code): only the simulation project is pushed
+# slides, talk script, deck-editing scripts, backups and code images
+presentation/
+# the written report and its builder
+report/
+# the slide template
+Template.pptx
+*.pptx
+*.docx
+# Office lock files while a .pptx/.docx is open
+~$*
+
+# --- Personal / third-party files
+# our private project notes
+context.md
+# the paper PDF (link to arXiv instead: https://arxiv.org/abs/1606.01540)
+1606.01540v1.pdf
+
+# --- Editors and OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local secrets / settings (none today, but never commit these)
+.env
+.claude/settings.local.json

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Gym paper - simulation results</title>
+<style>
+  :root { --ink:#191919; --ink2:#666; --line:#e3e3e3; --bg:#f9f9f9; --card:#fff; --accent:#257de0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { padding:28px 32px 12px; max-width:1280px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:26px; }
+  header p { margin:0; color:var(--ink2); }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:2; }
+  nav div { max-width:1280px; margin:auto; padding:10px 32px; display:flex; gap:18px; flex-wrap:wrap; }
+  nav a { color:var(--ink); text-decoration:none; font-size:14px; }
+  nav a:hover { color:var(--accent); }
+  main { max-width:1280px; margin:auto; padding:8px 32px 60px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin:22px 0; }
+  h2 { margin:0 0 2px; font-size:20px; }
+  .meta { color:var(--ink2); font-size:14px; margin:0 0 14px; }
+  .claim { border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:0 0 16px; color:var(--ink); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap:18px; align-items:start; }
+  figure { margin:0; }
+  figure img, figure video { width:100%; border:1px solid var(--line); border-radius:6px; background:#fff; display:block; }
+  figcaption { font-size:13px; color:var(--ink2); margin-top:6px; }
+  .wide { grid-column: 1 / -1; }
+  .missing { padding:30px; text-align:center; color:var(--ink2); border:1px dashed var(--line); border-radius:6px; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenAI Gym (Brockman et al., 2016) - simulation results</h1>
+  <p>All figures and videos from <code>results/</code>. Videos loop; click one to pause. Opened from disk, so it always shows the latest run.</p>
+</header>
+<nav><div>
+  <a href="#s1">1 · Common interface</a><a href="#s2">2 · Online vs batch</a><a href="#s3">3 · Sample complexity</a>
+  <a href="#s4">4 · Versioning</a><a href="#s5">5 · Monitoring</a><a href="#s6">6 · Environment tour</a>
+</div></nav>
+<main>
+
+<section id="s1">
+  <h2>1 · One interface, many environments</h2>
+  <p class="meta">Member 1 · Paper §1, §3 "Environments, not agents", §4</p>
+  <p class="claim">The same agent code, with the same hyperparameters, runs unchanged on very different tasks, and no algorithm wins everywhere.</p>
+  <div class="grid">
+    <figure><video src="demo_videos/sim1_common_interface.mp4" autoplay loop muted playsinline controls></video><figcaption>Top: random actions. Bottom: trained agent.</figcaption></figure>
+    <figure><img src="exp1_common_interface/learning_curves.png" alt="Learning curves on three environments"><figcaption>Learning curves, mean of 3 seeds.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>2 · Environments, not agents: online vs batch</h2>
+  <p class="meta">Member 2 · Paper §3 "Environments, not agents"</p>
+  <p class="claim">Gym fixes only the environment, so very different agent styles plug into it: online (update every step) and batch (update per episode).</p>
+  <div class="grid">
+    <figure><video src="demo_videos/sim2_online_vs_batch.mp4" autoplay loop muted playsinline controls></video><figcaption>Watch the update counters.</figcaption></figure>
+    <figure><img src="exp2_online_vs_batch/online_vs_batch.png" alt="Online vs batch learning curves and update counts"><figcaption>Both learn; their update counts differ by ~250×.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>3 · Sample complexity vs final performance (main experiment)</h2>
+  <p class="meta">Member 3 · Paper §2, §3 "Emphasize sample complexity"</p>
+  <p class="claim">Which agent is "better" depends on the metric, on the ad-hoc threshold, and on when training stops.</p>
+  <div class="grid">
+    <figure class="wide"><video src="demo_videos/sim3_learning_race.mp4" autoplay loop muted playsinline controls></video><figcaption>Animated race; stars mark threshold crossings.</figcaption></figure>
+    <figure><img src="exp3_sample_complexity/learning_curves.png" alt="Learning curves with two thresholds"><figcaption>Learning curves, 5 seeds, two thresholds.</figcaption></figure>
+    <figure><img src="exp3_sample_complexity/performance_vs_budget.png" alt="Greedy performance vs training budget"><figcaption>"Final performance" depends on the training budget.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>4 · Strict versioning</h2>
+  <p class="meta">Member 4 · Paper §3 "Strict versioning"</p>
+  <p class="claim">Same physics, different version: one policy scores 200 on v0 ("solved") and 500 on v1. Without version numbers, these would be mixed up.</p>
+  <div class="grid">
+    <figure><video src="demo_videos/sim4_versioning.mp4" autoplay loop muted playsinline controls></video><figcaption>Same policy, same start state, side by side.</figcaption></figure>
+    <figure><img src="exp4_versioning/versioning.png" alt="Versioning curves and cross-evaluation"><figcaption>Training on each version + cross-evaluation.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s5">
+  <h2>5 · Monitoring: learning curves and videos</h2>
+  <p class="meta">Member 5 · Paper §3 "Monitoring by default"</p>
+  <p class="claim">Everything here was recorded by environment wrappers (RecordEpisodeStatistics, RecordVideo), not by the agent.</p>
+  <div class="grid">
+    <figure><video src="demo_videos/sim5_progress_montage.mp4" autoplay loop muted playsinline controls></video><figcaption>Training episodes 1, 250, 500 and 1000 in sync.</figcaption></figure>
+    <figure><img src="exp5_monitoring/learning_curve.png" alt="Learning curve from wrapper data"><figcaption>Learning curve from wrapper data only.</figcaption></figure>
+    <figure class="wide"><img src="exp5_monitoring/filmstrip.png" alt="Filmstrip of first and last episode"><figcaption>Filmstrip for the printed report.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s6">
+  <h2>6 · Every environment family in the paper</h2>
+  <p class="meta">Member 1 · Paper §4 "Environments" and Figure 1</p>
+  <p class="claim">Ten environments, one from every family, all driven by the same RandomAgent code. A tabular agent learns Taxi and Copy, but not Reverse, which needs memory.</p>
+  <div class="grid">
+    <figure class="wide"><video src="demo_videos/sim6_environment_tour.mp4" autoplay loop muted playsinline controls></video><figcaption>All 10 environments playing at once.</figcaption></figure>
+    <figure class="wide"><img src="exp6_environment_tour/figure1_recreation.png" alt="One frame per environment family"><figcaption>Our version of the paper's Figure 1.</figcaption></figure>
+    <figure class="wide"><img src="exp6_environment_tour/algorithmic_and_toytext.png" alt="Taxi and Copy vs Reverse learning curves"><figcaption>Toy text and algorithmic learning curves.</figcaption></figure>
+  </div>
+</section>
+
+</main>
+<script>
+  // Show a clear note instead of a broken image if a file has not been generated yet.
+  document.querySelectorAll("figure img, figure video").forEach(el => {
+    el.addEventListener("error", () => {
+      const note = document.createElement("div");
+      note.className = "missing";
+      note.textContent = "Not generated yet: " + el.getAttribute("src");
+      el.replaceWith(note);
+    }, true);
+  });
+</script>
+</body>
+</html>

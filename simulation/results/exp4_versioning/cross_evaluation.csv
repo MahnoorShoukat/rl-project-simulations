@@ -1,0 +1,5 @@
+trained on,evaluated on,"score (greedy, 100 ep)",threshold of eval version,counts as solved?
+CartPole-v0,CartPole-v0,200 ± 0,195.0,3/3 seeds
+CartPole-v0,CartPole-v1,309 ± 105,475.0,0/3 seeds
+CartPole-v1,CartPole-v0,167 ± 24,195.0,1/3 seeds
+CartPole-v1,CartPole-v1,267 ± 165,475.0,1/3 seeds

@@ -1,0 +1,4 @@
+agent,"final performance (greedy, 100 ep)",episodes to 195,timesteps to 195,seeds reaching 195,episodes to 475,timesteps to 475,seeds reaching 475
+Random,22 ± 1,not reached,not reached,0/5,not reached,not reached,0/5
+Q-learning,272 ± 185,446 ± 19,38322 ± 2584,5/5,632 ± 115,109439 ± 33565,5/5
+REINFORCE,248 ± 141,446 ± 45,40005 ± 8161,5/5,970 ± 0,250623 ± 0,1/5

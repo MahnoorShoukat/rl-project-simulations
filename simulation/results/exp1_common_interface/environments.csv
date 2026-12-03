@@ -1,0 +1,4 @@
+environment,observation space,action space,max steps / episode,solved threshold,reward signal
+CartPole-v1,"Box(4,)",Discrete(2),500,475.0,+1 every step alive (dense)
+Acrobot-v1,"Box(6,)",Discrete(3),500,-100.0,-1 every step until goal (sparse)
+MountainCar-v0,"Box(2,)",Discrete(3),200,-110.0,-1 every step until goal (sparse)

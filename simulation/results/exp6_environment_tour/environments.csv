@@ -1,0 +1,11 @@
+family (paper §4),environment,observation space,observation is,action space,actions are,random agent return,solved threshold,availability today,trained Q-learning return
+Classic control,CartPole-v1,"Box(4,)",vector of real numbers,Discrete(2),discrete (2 choices),21.2 ± 9.1,475.0,unchanged since 2016 (now v1),see Simulations 1-5
+Toy text,Taxi-v4,Discrete(500),a single integer (state id / symbol),Discrete(6),discrete (6 choices),-782.5 ± 81.0,8.0,Taxi-v3 is now deprecated for v4,8.0 ± 0.3
+Algorithmic,AlgorithmicDemo/Copy-v0,Discrete(6),a single integer (state id / symbol),Discrete(5),discrete (5 choices),0.2 ± 0.5,5.0,removed from Gym - rebuilt by us,5.0 ± 0.0
+Algorithmic,AlgorithmicDemo/Reverse-v0,Discrete(6),a single integer (state id / symbol),Discrete(5),discrete (5 choices),0.3 ± 0.6,5.0,removed from Gym - rebuilt by us,0.3 ± 0.0
+Atari,ALE/Pong-v5,"Box(210, 160, 3)",RGB screen image (or 128-byte RAM),Discrete(6),discrete (6 choices),-20.7 ± 0.5,,now a separate package (ale-py),- (needs deep RL)
+Board games,BoardGameDemo/Go9x9-v0,"Box(9, 9, 17)",board planes (stones + history),Discrete(82),discrete (82 choices),-1.0 ± 0.0,,"removed from Gym - PettingZoo Go, wrapped by us; random opponent",- (needs deep RL)
+2D robots (MuJoCo),HalfCheetah-v5,"Box(17,)",vector of real numbers,"Box(6,)",continuous (6 motor torques),-306.4 ± 70.0,4800.0,MuJoCo free & open source since 2022,- (needs deep RL)
+3D robots (MuJoCo),Ant-v5,"Box(105,)",vector of real numbers,"Box(8,)",continuous (8 motor torques),-37.6 ± 10.7,6000.0,MuJoCo free & open source since 2022,- (needs deep RL)
+Box2D (added later),LunarLander-v3,"Box(8,)",vector of real numbers,Discrete(4),discrete (4 choices),-137.1 ± 50.7,200.0,now v3,- (needs deep RL)
+VizDoom (added later),VizdoomBasic-v1,"Dict(gamevariables: Box(1,), screen: Box(240, 320, 3))",first-person RGB image + game variables,Discrete(4),discrete (4 choices),-270.8 ± 181.8,,separate package (vizdoom),- (needs deep RL)

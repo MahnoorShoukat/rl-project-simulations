@@ -1,0 +1,10 @@
+environment,agent,"final performance (greedy, 100 ep)",improvement over random,solved threshold
+CartPole-v1,Random,22 ± 1,-,475.0
+CartPole-v1,Q-learning,32 ± 14,+9,475.0
+CartPole-v1,REINFORCE,423 ± 109,+401,475.0
+Acrobot-v1,Random,-499 ± 1,-,-100.0
+Acrobot-v1,Q-learning,-445 ± 37,+54,-100.0
+Acrobot-v1,REINFORCE,-500 ± 0,-1,-100.0
+MountainCar-v0,Random,-200 ± 0,-,-110.0
+MountainCar-v0,Q-learning,-160 ± 24,+40,-110.0
+MountainCar-v0,REINFORCE,-200 ± 0,+0,-110.0

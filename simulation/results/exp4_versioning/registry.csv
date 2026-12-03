@@ -1,0 +1,3 @@
+environment id,entry point (physics code),max steps / episode,solved threshold,max possible return
+CartPole-v0,gymnasium.envs.classic_control.cartpole:CartPoleEnv,200,195.0,200
+CartPole-v1,gymnasium.envs.classic_control.cartpole:CartPoleEnv,500,475.0,500
